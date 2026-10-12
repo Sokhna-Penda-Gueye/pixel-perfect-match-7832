@@ -1,24 +1,78 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { PageShell } from "@/components/site-chrome";
+import { FilterableGallery, Lightbox, MediaTile } from "@/components/gallery";
+import { SHOWCASE, type ShowcaseItem } from "@/lib/showcase";
+import { Steps } from "@/components/steps";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "KREA — Vidéos publicitaires générées par IA" },
+      { name: "description", content: "Transformez une idée ou une photo en une vidéo publicitaire cinématographique avec KREA." },
+      { property: "og:title", content: "KREA — Your ideas. Cinematic reality." },
+      { property: "og:description", content: "Transformez une idée ou une photo en une vidéo publicitaire qui donne vie à votre marque." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [open, setOpen] = useState<ShowcaseItem | null>(null);
+  const [a, b, c, d, e, f] = SHOWCASE;
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <PageShell>
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
+        <div className="grid gap-3 md:grid-cols-12 md:grid-rows-[repeat(6,minmax(0,1fr))] md:h-[min(86vh,860px)]">
+          <div className="flex flex-col justify-between gap-8 border border-border p-6 md:col-span-5 md:row-span-3 md:p-8">
+            <p className="eyebrow">KREA · AI-Powered Video Creation</p>
+            <div>
+              <h1 className="text-5xl font-medium leading-[0.95] tracking-tight md:text-6xl xl:text-7xl">
+                Your ideas.<br /><span className="text-muted-foreground">Cinematic reality.</span>
+              </h1>
+              <p className="mt-6 max-w-md text-muted-foreground">
+                Transformez une idée ou une photo en une vidéo publicitaire qui donne vie à votre marque.
+              </p>
+              <Link to="/studio" className="btn btn-primary mt-8 h-12 px-6 text-base">
+                Générer une vidéo <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+          <MediaTile item={a} onOpen={setOpen} eager className="aspect-[9/12] md:aspect-auto md:col-span-3 md:row-span-6" />
+          <MediaTile item={b} onOpen={setOpen} eager className="aspect-video md:aspect-auto md:col-span-4 md:row-span-3" />
+          <MediaTile item={c} onOpen={setOpen} className="aspect-video md:aspect-auto md:col-span-5 md:row-span-3" />
+          <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
+          <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">Visuels d'illustration générés pour la démonstration — {f ? "six" : ""} exemples, aucune création client.</p>
+      </section>
+
+      <section id="galerie" className="border-t border-border">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">Made with imagination.</h2>
+            <Link to="/explorer" className="text-sm text-muted-foreground hover:text-foreground">Tout explorer →</Link>
+          </div>
+          <FilterableGallery />
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8"><Steps /></div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-8 px-5 py-24 md:flex-row md:items-end md:justify-between md:px-8">
+          <h2 className="max-w-2xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">
+            Votre prochaine publicité commence ici.
+          </h2>
+          <Link to="/studio" className="btn btn-primary h-12 px-6 text-base">Créer ma vidéo <ArrowRight size={18} /></Link>
+        </div>
+      </section>
+      <Lightbox item={open} onClose={() => setOpen(null)} />
+    </PageShell>
   );
 }
