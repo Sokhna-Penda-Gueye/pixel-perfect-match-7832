@@ -16,6 +16,8 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConnexionRouteImport } from './routes/connexion'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as InscriptionRouteImport } from './routes/inscription'
+import { Route as MotDePasseOublieRouteImport } from './routes/mot-de-passe-oublie'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TarifsRouteImport } from './routes/tarifs'
 
@@ -54,6 +56,16 @@ const ExplorerRoute = ExplorerRouteImport.update({
   path: '/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InscriptionRoute = InscriptionRouteImport.update({
+  id: '/inscription',
+  path: '/inscription',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotDePasseOublieRoute = MotDePasseOublieRouteImport.update({
+  id: '/mot-de-passe-oublie',
+  path: '/mot-de-passe-oublie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudioRoute = StudioRouteImport.update({
   id: '/studio',
   path: '/studio',
@@ -73,6 +85,8 @@ export interface FileRoutesByFullPath {
   '/connexion': typeof ConnexionRoute
   '/contact': typeof ContactRoute
   '/explorer': typeof ExplorerRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/studio': typeof StudioRoute
   '/tarifs': typeof TarifsRoute
 }
@@ -84,6 +98,8 @@ export interface FileRoutesByTo {
   '/connexion': typeof ConnexionRoute
   '/contact': typeof ContactRoute
   '/explorer': typeof ExplorerRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/studio': typeof StudioRoute
   '/tarifs': typeof TarifsRoute
 }
@@ -96,6 +112,8 @@ export interface FileRoutesById {
   '/connexion': typeof ConnexionRoute
   '/contact': typeof ContactRoute
   '/explorer': typeof ExplorerRoute
+  '/inscription': typeof InscriptionRoute
+  '/mot-de-passe-oublie': typeof MotDePasseOublieRoute
   '/studio': typeof StudioRoute
   '/tarifs': typeof TarifsRoute
 }
@@ -109,6 +127,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/contact'
     | '/explorer'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
     | '/studio'
     | '/tarifs'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +140,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/contact'
     | '/explorer'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
     | '/studio'
     | '/tarifs'
   id:
@@ -131,6 +153,8 @@ export interface FileRouteTypes {
     | '/connexion'
     | '/contact'
     | '/explorer'
+    | '/inscription'
+    | '/mot-de-passe-oublie'
     | '/studio'
     | '/tarifs'
   fileRoutesById: FileRoutesById
@@ -143,6 +167,8 @@ export interface RootRouteChildren {
   ConnexionRoute: typeof ConnexionRoute
   ContactRoute: typeof ContactRoute
   ExplorerRoute: typeof ExplorerRoute
+  InscriptionRoute: typeof InscriptionRoute
+  MotDePasseOublieRoute: typeof MotDePasseOublieRoute
   StudioRoute: typeof StudioRoute
   TarifsRoute: typeof TarifsRoute
 }
@@ -198,6 +224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inscription': {
+      id: '/inscription'
+      path: '/inscription'
+      fullPath: '/inscription'
+      preLoaderRoute: typeof InscriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mot-de-passe-oublie': {
+      id: '/mot-de-passe-oublie'
+      path: '/mot-de-passe-oublie'
+      fullPath: '/mot-de-passe-oublie'
+      preLoaderRoute: typeof MotDePasseOublieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/studio': {
       id: '/studio'
       path: '/studio'
@@ -223,6 +263,8 @@ const rootRouteChildren: RootRouteChildren = {
   ConnexionRoute: ConnexionRoute,
   ContactRoute: ContactRoute,
   ExplorerRoute: ExplorerRoute,
+  InscriptionRoute: InscriptionRoute,
+  MotDePasseOublieRoute: MotDePasseOublieRoute,
   StudioRoute: StudioRoute,
   TarifsRoute: TarifsRoute,
 }
