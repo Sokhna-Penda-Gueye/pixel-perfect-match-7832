@@ -27,7 +27,7 @@ function Index() {
     <PageShell>
       <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
         <div className="grid gap-3 md:grid-cols-12 md:grid-rows-[repeat(6,minmax(0,1fr))] md:h-[min(86vh,860px)]">
-          <div className="flex flex-col justify-between gap-8 border border-border p-6 md:col-span-5 md:row-span-3 md:p-8">
+          <div className="flex flex-col justify-between gap-8 border border-border p-6 md:col-span-5 md:row-span-4 md:p-8">
             <p className="eyebrow">KREA · AI-Powered Video Creation</p>
             <div>
               <h1 className="text-5xl font-medium leading-[0.95] tracking-tight md:text-6xl xl:text-7xl">
@@ -43,7 +43,7 @@ function Index() {
           </div>
           <MediaTile item={a} onOpen={setOpen} eager className="aspect-[9/12] md:aspect-auto md:col-span-3 md:row-span-6" />
           <MediaTile item={b} onOpen={setOpen} eager className="aspect-video md:aspect-auto md:col-span-4 md:row-span-3" />
-          <MediaTile item={c} onOpen={setOpen} className="aspect-video md:aspect-auto md:col-span-5 md:row-span-3" />
+          <MediaTile item={c} onOpen={setOpen} className="aspect-video md:aspect-auto md:col-span-5 md:row-span-2" />
           <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
           <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
         </div>

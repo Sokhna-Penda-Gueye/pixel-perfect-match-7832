@@ -86,7 +86,7 @@ function Studio() {
     setSubmitted(e.length === 0);
   }
 
-  const previewAspect = ratio === "9:16" ? "aspect-[9/16] max-h-[70vh]" : ratio === "16:9" ? "aspect-video" : "aspect-square max-h-[70vh]";
+  const previewAspect = ratio === "9:16" ? "aspect-[9/16] h-[min(68vh,720px)]" : ratio === "16:9" ? "aspect-video w-full max-w-3xl" : "aspect-square h-[min(60vh,560px)] max-w-full";
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -194,7 +194,7 @@ function Studio() {
         </div>
 
         <div className="flex flex-col items-center justify-center bg-surface p-6 md:p-10">
-          <div className={`relative w-full max-w-3xl ${previewAspect} mx-auto flex items-center justify-center border border-border bg-background`} style={{ width: ratio === "16:9" ? "100%" : undefined }}>
+          <div className={`relative ${previewAspect} mx-auto flex items-center justify-center border border-border bg-background`}>
             {submitted ? (
               <div className="max-w-sm p-6 text-center">
                 <AlertTriangle className="mx-auto text-primary" size={22} />
