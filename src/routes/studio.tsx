@@ -3,11 +3,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Type, ImageIcon, Film, Upload, X, AlertTriangle, Info } from "lucide-react";
 import { Logo } from "@/components/site-chrome";
 
-type Search = { prompt?: string };
+type Search = { prompt?: string | undefined };
 
 export const Route = createFileRoute("/studio")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    prompt: typeof s.prompt === "string" ? s.prompt : undefined,
+    prompt: typeof s["prompt"] === "string" ? s["prompt"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -55,9 +55,9 @@ function Studio() {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [ratio, setRatio] = useState<(typeof RATIOS)[number]>("9:16");
-  const [duration, setDuration] = useState(DURATIONS[0]);
-  const [style, setStyle] = useState(STYLES[0]);
-  const [quality, setQuality] = useState(QUALITIES[0]);
+  const [duration, setDuration] = useState<string>("5 s");
+  const [style, setStyle] = useState<string>("Cinématographique");
+  const [quality, setQuality] = useState<string>("720p");
   const [audio, setAudio] = useState<"none" | "voice" | "file">("none");
   const [voiceText, setVoiceText] = useState("");
   const [lang, setLang] = useState("fr");
