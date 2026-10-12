@@ -79,7 +79,7 @@ export function AuthForm({ kind }: { kind: Kind }) {
   );
 }
 
-function Field({ id, label, err, children }: { id: string; label: string; err?: string | false; children: React.ReactNode }) {
+function Field({ id, label, err, children }: { id: string; label: string; err?: string | false | undefined; children: React.ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="eyebrow mb-2 block">{label}</label>

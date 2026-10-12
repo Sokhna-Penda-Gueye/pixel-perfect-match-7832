@@ -25,6 +25,8 @@ export type ShowcaseItem = {
   src: string;
   ratio: "9:16" | "16:9";
   prompt: string;
+  /** Optional demo video URL (e.g. "/videos/parfum.mp4"). When absent, the still image `src` is shown. */
+  video?: string;
 };
 
 export const SHOWCASE: ShowcaseItem[] = [
