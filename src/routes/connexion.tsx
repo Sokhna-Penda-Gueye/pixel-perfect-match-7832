@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { TextPage } from "@/components/site-chrome";
+import { createFileRoute } from "@tanstack/react-router";
+import { AuthForm } from "@/components/auth-form";
 
 export const Route = createFileRoute("/connexion")({
   head: () => ({
@@ -12,7 +12,5 @@ export const Route = createFileRoute("/connexion")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => (
-    <TextPage eyebrow="Compte" title="Se connecter"><p>Les comptes utilisateurs, l&apos;historique « Mes créations » et les crédits seront activés à la prochaine étape. Le studio reste accessible en mode démonstration.</p><Link to="/studio" className="btn btn-primary">Ouvrir le studio</Link></TextPage>
-  ),
+  component: () => <AuthForm kind="login" />,
 });
