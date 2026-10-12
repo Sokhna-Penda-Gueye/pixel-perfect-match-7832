@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [open, setOpen] = useState<ShowcaseItem | null>(null);
-  const [a, b, c, d, e, f] = SHOWCASE;
+  const [a, b, c, d, e] = SHOWCASE as [ShowcaseItem, ShowcaseItem, ShowcaseItem, ShowcaseItem, ShowcaseItem];
   return (
     <PageShell>
       <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
