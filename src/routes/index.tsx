@@ -47,7 +47,7 @@ function Index() {
           <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
           <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">Visuels d'illustration générés pour la démonstration — {f ? "six" : ""} exemples, aucune création client.</p>
+        <p className="mt-3 text-xs text-muted-foreground">Visuels d'illustration générés pour la démonstration — aucune création client.</p>
       </section>
 
       <section id="galerie" className="border-t border-border">
