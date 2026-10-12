@@ -42,10 +42,10 @@ function Index() {
             </div>
           </div>
           <MediaTile item={a} onOpen={setOpen} eager className="aspect-[9/12] md:aspect-auto md:col-span-3 md:row-span-6" />
-          <MediaTile item={b} onOpen={setOpen} eager className="aspect-video md:aspect-auto md:col-span-4 md:row-span-3" />
+          <MediaTile item={b} onOpen={setOpen} eager className="aspect-video md:aspect-auto md:col-span-4 md:row-span-4" />
           <MediaTile item={c} onOpen={setOpen} className="aspect-video md:aspect-auto md:col-span-5 md:row-span-2" />
-          <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
-          <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-3" />
+          <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-2" />
+          <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-2" />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Visuels d'illustration générés pour la démonstration — aucune création client.</p>
       </section>
