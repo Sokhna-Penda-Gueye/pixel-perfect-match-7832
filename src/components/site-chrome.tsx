@@ -13,8 +13,6 @@ export function Logo() {
 
 const links = [
   { to: "/explorer", key: "nav.explore" },
-  { to: "/comment-ca-marche", key: "nav.how" },
-  { to: "/tarifs", key: "nav.pricing" },
 ] as const;
 
 export function SiteNav() {
