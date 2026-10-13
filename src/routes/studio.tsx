@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Type, ImageIcon, Film, Upload, X, AlertTriangle, Info } from "lucide-react";
 import { Logo } from "@/components/site-chrome";
+import { AudioInput } from "@/components/audio-input";
+import { requestGeneration } from "@/lib/generation";
 
 type Search = { prompt?: string | undefined };
 
@@ -23,14 +25,13 @@ export const Route = createFileRoute("/studio")({
 });
 
 type Mode = "text" | "image" | "video";
-const MODES: { id: Mode; label: string; icon: typeof Type }[] = [
+const MODES: { id: Mode; label: string; icon: typeof Type; soon?: boolean }[] = [
   { id: "text", label: "Texte", icon: Type },
-  { id: "image", label: "Image", icon: ImageIcon },
-  { id: "video", label: "Vidéo", icon: Film },
+  { id: "image", label: "Photo produit", icon: ImageIcon },
+  { id: "video", label: "Vidéo", icon: Film, soon: true },
 ];
 const LIMITS = {
   image: { accept: "image/jpeg,image/png,image/webp", label: "JPG, PNG ou WebP · 10 Mo max", max: 10 },
-  video: { accept: "video/mp4,video/quicktime", label: "MP4 ou MOV · 50 Mo max", max: 50 },
 };
 const EXAMPLES = [
   "Une publicité de parfum luxueuse avec des reflets dorés.",
@@ -58,9 +59,9 @@ function Studio() {
   const [duration, setDuration] = useState<string>("5 s");
   const [style, setStyle] = useState<string>("Cinématographique");
   const [quality, setQuality] = useState<string>("720p");
-  const [audio, setAudio] = useState<"none" | "voice" | "file">("none");
-  const [voiceText, setVoiceText] = useState("");
-  const [lang, setLang] = useState("fr");
+  const [voice, setVoice] = useState<Blob | null>(null);
+  const [music, setMusic] = useState<Blob | null>(null);
+  const [mix, setMix] = useState({ voice: 100, music: 40 });
   const [errors, setErrors] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -70,20 +71,19 @@ function Studio() {
   const switchMode = (m: Mode) => { setMode(m); clearFile(); setErrors([]); setSubmitted(false); };
   function clearFile() { setFile(null); setPreview(null); setFileError(null); if (inputRef.current) inputRef.current.value = ""; }
   function pickFile(f: File | undefined) {
-    if (!f || mode === "text") return;
-    const lim = LIMITS[mode];
+    if (!f || mode !== "image") return;
+    const lim = LIMITS.image;
     if (!lim.accept.split(",").includes(f.type)) return setFileError(`Format non pris en charge. ${lim.label}.`);
     if (f.size > lim.max * 1024 * 1024) return setFileError(`Fichier trop lourd (${(f.size / 1048576).toFixed(1)} Mo). ${lim.label}.`);
     setFileError(null); setFile(f); setPreview(URL.createObjectURL(f));
   }
 
-  function generate() {
-    const e: string[] = [];
-    if (prompt.trim().length < 10) e.push("Décrivez votre vidéo en quelques mots (10 caractères minimum).");
-    if (mode !== "text" && !file) e.push(mode === "image" ? "Importez une image de référence." : "Importez une vidéo de référence.");
-    if (audio === "voice" && !voiceText.trim()) e.push("Saisissez le texte de la narration.");
+  async function generate() {
+    const extra = mode === "image" && !file ? ["Importez une photo de produit, ou passez en mode Texte."] : [];
+    const res = await requestGeneration({ prompt, productImage: file, voiceOver: voice, music, ratio, duration, quality, style, mix });
+    const e = [...extra, ...(res.status === "invalid" ? res.errors : [])];
     setErrors(e);
-    setSubmitted(e.length === 0);
+    setSubmitted(e.length === 0 && res.status === "unavailable");
   }
 
   const previewAspect = ratio === "9:16" ? "aspect-[9/16] h-[min(68vh,720px)]" : ratio === "16:9" ? "aspect-video w-full max-w-3xl" : "aspect-square h-[min(60vh,560px)] max-w-full";
@@ -168,28 +168,18 @@ function Studio() {
           </Panel>
 
           <Panel n="4" title="Voix et audio">
-            <Seg options={["Aucun", "Narration", "Fichier audio"]}
-              value={audio === "none" ? "Aucun" : audio === "voice" ? "Narration" : "Fichier audio"}
-              onChange={(v) => setAudio(v === "Aucun" ? "none" : v === "Narration" ? "voice" : "file")} />
-            {audio === "voice" && (
-              <div className="mt-4 space-y-3">
-                <textarea value={voiceText} onChange={(e) => setVoiceText(e.target.value)} rows={3}
-                  placeholder="Texte de la narration…"
-                  className="w-full border border-input bg-surface p-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none" />
-                <Field label="Langue">
-                  <div className="flex flex-wrap gap-1.5">
-                    {LANGS.map((l) => <button key={l.id} className="chip" data-active={lang === l.id} onClick={() => setLang(l.id)}>{l.label}</button>)}
-                  </div>
-                </Field>
-                <Note>Aucune voix n'est encore connectée. {lang === "wo" ? "La voix wolof est une priorité ; elle sera activée après intégration et tests d'un moteur adapté." : "Les voix seront proposées une fois le moteur de synthèse intégré."}</Note>
-              </div>
-            )}
-            {audio === "file" && (
-              <div className="mt-4">
-                <input type="file" accept="audio/mpeg,audio/wav" className="block w-full text-xs text-muted-foreground file:mr-3 file:border file:border-border-strong file:bg-transparent file:px-3 file:py-1.5 file:text-foreground" />
-                <p className="mt-1 text-xs text-muted-foreground">MP3 ou WAV · 20 Mo max</p>
-              </div>
-            )}
+            <div className="space-y-5">
+              <AudioInput label="Voix off" value={voice} onChange={setVoice} allowRecord />
+              <AudioInput label="Musique ou son" value={music} onChange={setMusic} />
+              {(voice || music) && (
+                <div className="space-y-3">
+                  <p className="eyebrow">Mixage souhaité</p>
+                  {voice && <Slider label="Volume voix" value={mix.voice} onChange={(v) => setMix({ ...mix, voice: v })} />}
+                  {music && <Slider label="Volume musique" value={mix.music} onChange={(v) => setMix({ ...mix, music: v })} />}
+                </div>
+              )}
+              <Note>Vos fichiers restent dans votre navigateur. Le mixage sera appliqué par le moteur vidéo une fois connecté. Voix générée par IA (dont le wolof), vidéo de référence et synchronisation automatique : bientôt, non disponibles aujourd'hui.</Note>
+            </div>
           </Panel>
         </div>
 
