@@ -42,11 +42,6 @@ const RATIOS = ["9:16", "16:9", "1:1"] as const;
 const DURATIONS = ["5 s", "10 s"];
 const STYLES = ["Cinématographique", "Publicité premium", "Naturel", "Documentaire"];
 const QUALITIES = ["720p", "1080p"];
-const LANGS = [
-  { id: "fr", label: "Français", ready: false },
-  { id: "en", label: "Anglais", ready: false },
-  { id: "wo", label: "Wolof", ready: false },
-];
 
 function Studio() {
   const search = Route.useSearch();
