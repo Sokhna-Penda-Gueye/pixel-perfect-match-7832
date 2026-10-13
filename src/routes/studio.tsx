@@ -93,15 +93,15 @@ function Studio() {
         <Link to="/connexion" className="ml-auto text-sm text-muted-foreground hover:text-foreground">Se connecter</Link>
       </header>
 
-      <div className="grid flex-1 lg:grid-cols-[440px_1fr]">
-        <div className="border-b border-border lg:border-b-0 lg:border-r lg:overflow-y-auto lg:h-[calc(100vh-3.5rem-4.5rem)]">
+      <div className="grid flex-1 grid-cols-1 lg:grid-cols-[440px_1fr]">
+        <div className="min-w-0 border-b border-border lg:border-b-0 lg:border-r lg:overflow-y-auto lg:h-[calc(100vh-3.5rem-4.5rem)]">
           <Panel n="1" title="Source">
             <div className="grid grid-cols-3 border border-border" role="tablist">
               {MODES.map(({ id, label, icon: Icon, soon }) => (
                 <button key={id} role="tab" aria-selected={mode === id} disabled={soon} onClick={() => switchMode(id)}
                   title={soon ? "Bientôt disponible" : undefined}
-                  className={`flex items-center justify-center gap-2 py-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${mode === id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
-                  <Icon size={15} /> {label}{soon && <span className="font-mono text-[9px] uppercase">Bientôt</span>}
+                  className={`flex min-w-0 items-center justify-center gap-1.5 px-1 py-2.5 text-xs sm:text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${mode === id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
+                  <Icon size={15} className="shrink-0" /> <span className="truncate">{label}</span>{soon && <span className="hidden font-mono text-[9px] uppercase sm:inline">Bientôt</span>}
                 </button>
               ))}
             </div>
