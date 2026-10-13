@@ -236,3 +236,12 @@ function Seg({ options, value, onChange }: { options: string[]; value: string; o
 function Note({ children }: { children: ReactNode }) {
   return <p className="mt-3 flex gap-2 text-xs leading-relaxed text-muted-foreground"><Info size={13} className="mt-0.5 shrink-0" />{children}</p>;
 }
+function Slider({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  return (
+    <label className="flex items-center gap-3 text-xs text-muted-foreground">
+      <span className="w-28 shrink-0">{label}</span>
+      <input type="range" min={0} max={100} value={value} onChange={(e) => onChange(Number(e.target.value))} className="flex-1 accent-primary" />
+      <span className="w-9 text-right font-mono">{value}%</span>
+    </label>
+  );
+}
