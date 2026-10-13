@@ -36,9 +36,12 @@ function Index() {
               <p className="mt-6 max-w-md text-muted-foreground">
                 Transformez une idée ou une photo en une vidéo publicitaire qui donne vie à votre marque.
               </p>
-              <Link to="/studio" className="btn btn-primary mt-8 h-12 px-6 text-base">
-                Générer une vidéo <ArrowRight size={18} />
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/studio" className="btn btn-primary h-12 px-6 text-base">
+                  Générer une vidéo <ArrowRight size={18} />
+                </Link>
+                <a href="#galerie" className="btn btn-ghost h-12 px-6 text-base">Explorer les créations</a>
+              </div>
             </div>
           </div>
           <MediaTile item={a} onOpen={setOpen} eager className="aspect-[9/12] md:aspect-auto md:col-span-3 md:row-span-6" />
@@ -69,7 +72,7 @@ function Index() {
           <h2 className="max-w-2xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">
             Votre prochaine publicité commence ici.
           </h2>
-          <Link to="/studio" className="btn btn-primary h-12 px-6 text-base">Créer ma vidéo <ArrowRight size={18} /></Link>
+          <Link to="/inscription" className="btn btn-primary h-12 px-6 text-base">S'inscrire <ArrowRight size={18} /></Link>
         </div>
       </section>
       <Lightbox item={open} onClose={() => setOpen(null)} />
