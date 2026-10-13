@@ -102,42 +102,40 @@ function Studio() {
         <div className="border-b border-border lg:border-b-0 lg:border-r lg:overflow-y-auto lg:h-[calc(100vh-3.5rem-4.5rem)]">
           <Panel n="1" title="Source">
             <div className="grid grid-cols-3 border border-border" role="tablist">
-              {MODES.map(({ id, label, icon: Icon }) => (
-                <button key={id} role="tab" aria-selected={mode === id} onClick={() => switchMode(id)}
-                  className={`flex items-center justify-center gap-2 py-2.5 text-sm transition-colors ${mode === id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
-                  <Icon size={15} /> {label}
+              {MODES.map(({ id, label, icon: Icon, soon }) => (
+                <button key={id} role="tab" aria-selected={mode === id} disabled={soon} onClick={() => switchMode(id)}
+                  title={soon ? "Bientôt disponible" : undefined}
+                  className={`flex items-center justify-center gap-2 py-2.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${mode === id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}>
+                  <Icon size={15} /> {label}{soon && <span className="font-mono text-[9px] uppercase">Bientôt</span>}
                 </button>
               ))}
             </div>
-            {mode !== "text" && (
+            {mode === "image" && (
               <div className="mt-4">
                 {file && preview ? (
                   <div className="relative border border-border">
-                    {mode === "image"
-                      ? <img src={preview} alt="Référence importée" className="max-h-56 w-full object-contain bg-surface" />
-                      : <video src={preview} controls className="max-h-56 w-full bg-surface" />}
+                    <img src={preview} alt="Photo produit importée" className="max-h-56 w-full object-contain bg-surface" />
                     <div className="flex items-center justify-between gap-2 border-t border-border p-2 text-xs">
                       <span className="truncate text-muted-foreground">{file.name}</span>
                       <div className="flex gap-3">
                         <button onClick={() => inputRef.current?.click()} className="hover:text-primary">Remplacer</button>
-                        <button onClick={clearFile} className="text-destructive" aria-label="Supprimer"><X size={14} /></button>
+                        <button onClick={clearFile} className="text-destructive" aria-label="Retirer la photo"><X size={14} /></button>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <label onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => { e.preventDefault(); pickFile(e.dataTransfer.files[0]); }}
+                    onClick={() => inputRef.current?.click()}
                     className="flex cursor-pointer flex-col items-center gap-2 border border-dashed border-border-strong px-4 py-8 text-center hover:bg-surface">
                     <Upload size={18} className="text-muted-foreground" />
-                    <span className="text-sm">Déposez {mode === "image" ? "une photo de produit" : "une vidéo de référence"} ou <span className="text-primary">parcourez</span></span>
-                    <span className="text-xs text-muted-foreground">{LIMITS[mode].label}</span>
+                    <span className="text-sm">Déposez une photo de produit ou <span className="text-primary">parcourez</span></span>
+                    <span className="text-xs text-muted-foreground">{LIMITS.image.label}</span>
                   </label>
                 )}
-                <input ref={inputRef} type="file" className="sr-only" accept={LIMITS[mode].accept}
-                  onChange={(e) => pickFile(e.target.files?.[0])} aria-label="Importer un fichier" />
-                {!file && <button className="sr-only" onClick={() => inputRef.current?.click()}>Choisir un fichier</button>}
-                {fileError && <p className="mt-2 text-xs text-destructive">{fileError}</p>}
-                {mode === "video" && <Note>La vidéo de référence dépendra du moteur connecté. Elle n'est pas encore exploitée.</Note>}
+                <input ref={inputRef} type="file" className="sr-only" accept={LIMITS.image.accept}
+                  onChange={(e) => pickFile(e.target.files?.[0])} aria-label="Importer une photo de produit" />
+                {fileError && <p className="mt-2 text-xs text-destructive" role="alert">{fileError}</p>}
               </div>
             )}
           </Panel>
