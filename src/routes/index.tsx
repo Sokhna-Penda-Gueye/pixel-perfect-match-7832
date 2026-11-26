@@ -5,6 +5,7 @@ import { PageShell } from "@/components/site-chrome";
 import { FilterableGallery, Lightbox, MediaTile } from "@/components/gallery";
 import { SHOWCASE, type ShowcaseItem } from "@/lib/showcase";
 import { Steps } from "@/components/steps";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [open, setOpen] = useState<ShowcaseItem | null>(null);
   const [a, b, c, d, e] = SHOWCASE as [ShowcaseItem, ShowcaseItem, ShowcaseItem, ShowcaseItem, ShowcaseItem];
+  const { t } = useI18n();
   return (
     <PageShell>
       <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-10 md:px-8 md:pt-14">
@@ -34,13 +36,13 @@ function Index() {
                 Your ideas.<br /><span className="text-muted-foreground">Cinematic reality.</span>
               </h1>
               <p className="mt-6 max-w-md text-muted-foreground">
-                Transformez une idée ou une photo en une vidéo publicitaire qui donne vie à votre marque.
+                {t("hero.sub")}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/studio" className="btn btn-primary h-12 px-6 text-base">
-                  Générer une vidéo <ArrowRight size={18} />
+                  {t("nav.generate")} <ArrowRight size={18} />
                 </Link>
-                <a href="#galerie" className="btn btn-ghost h-12 px-6 text-base">Explorer les créations</a>
+                <a href="#galerie" className="btn btn-ghost h-12 px-6 text-base">{t("hero.explore")}</a>
               </div>
             </div>
           </div>
@@ -50,14 +52,14 @@ function Index() {
           <MediaTile item={d} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-2" />
           <MediaTile item={e} onOpen={setOpen} className="aspect-[9/12] md:aspect-auto md:col-span-2 md:row-span-2" />
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">Visuels d'illustration générés pour la démonstration — aucune création client.</p>
+        <p className="mt-3 text-xs text-muted-foreground">{t("hero.disclaimer")}</p>
       </section>
 
       <section id="galerie" className="border-t border-border">
         <div className="mx-auto max-w-[1440px] px-5 py-20 md:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">Made with imagination.</h2>
-            <Link to="/explorer" className="text-sm text-muted-foreground hover:text-foreground">Tout explorer →</Link>
+            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">{t("gallery.title")}</h2>
+            <Link to="/explorer" className="text-sm text-muted-foreground hover:text-foreground">{t("gallery.all")}</Link>
           </div>
           <FilterableGallery />
         </div>
@@ -69,10 +71,13 @@ function Index() {
 
       <section className="border-t border-border">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-8 px-5 py-24 md:flex-row md:items-end md:justify-between md:px-8">
-          <h2 className="max-w-2xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">
-            Votre prochaine publicité commence ici.
-          </h2>
-          <Link to="/inscription" className="btn btn-primary h-12 px-6 text-base">S'inscrire <ArrowRight size={18} /></Link>
+          <div>
+            <h2 className="max-w-2xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">
+              {t("cta.title")}
+            </h2>
+            <p className="mt-4 max-w-xl text-muted-foreground">{t("cta.sub")}</p>
+          </div>
+          <Link to="/inscription" className="btn btn-primary h-12 px-6 text-base">{t("nav.signup")} <ArrowRight size={18} /></Link>
         </div>
       </section>
       <Lightbox item={open} onClose={() => setOpen(null)} />
