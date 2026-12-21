@@ -1,26 +1,17 @@
-# Pixel Perfect Match
+KREA
 
-Implement exactly the screenshot and nothing else
+Plateforme d'IA permettant aux entrepreneurs et aux petites entreprises africaines de créer facilement, et à moindre coût, des vidéos publicitaires professionnelles.
 
-This project was built with [Lovable](https://lovable.dev).
+Le problème
 
-**Live app**: https://pixel-perfect-match-7832.lovable.app
+Beaucoup de PME africaines ont des moyens limités pour produire des vidéos de qualité, et les outils existants ne reflètent pas toujours nos réalités culturelles et linguistiques.
 
-## Build with Lovable
+État actuel
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/298178f6-3358-41d3-b6c5-b4032d8d65a6).
+Prototype (MVP) de l'interface, construit avec Lovable. Aucun générateur de vidéo n'est encore connecté.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Prochaines étapes
 
-## Development
+Intégrer des modèles de génération vidéo adaptés aux réalités africaines et aux langues locales.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Démo : https://pixel-perfect-match-7832.lovable.app
