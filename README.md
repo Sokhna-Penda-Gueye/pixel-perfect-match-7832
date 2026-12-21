@@ -1,8 +1,8 @@
-KREA
+# KREA
 
 Plateforme d'IA permettant aux entrepreneurs et aux petites entreprises africaines de créer facilement, et à moindre coût, des vidéos publicitaires professionnelles.
 
-Le problème
+## Le problème
 
 Beaucoup de PME africaines ont des moyens limités pour produire des vidéos de qualité, et les outils existants ne reflètent pas toujours nos réalités culturelles et linguistiques.
 
